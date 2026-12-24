@@ -166,7 +166,7 @@ class PackingBuffer:
   Sets a byte array into this packing buffer at the specified $pos.
   */
   set-byte-array pos/int data/ByteArray from/int=0 to/int=data.size:
-    count := from - to
+    count := to - from
     ensure-at_ pos + count
     buffer_.buffer_.replace pos data from to
 
@@ -226,7 +226,7 @@ class UnpackingBuffer:
   Reds out an unsigned 8-bit integer.
   */
   read-uint8 -> int:
-    //verify_read_ 1
+    verify-read_ 1
     val := byte-order_.uint8 buffer_ current-position
     current-position_++
     return val
@@ -235,7 +235,7 @@ class UnpackingBuffer:
   Reds out a 16-bit integer.
   */
   read-int16 -> int:
-    //verify_read_ 2
+    verify-read_ 2
     val := byte-order_.int16 buffer_ current-position
     current-position_ += 2
     return val
@@ -290,7 +290,7 @@ class UnpackingBuffer:
   */
   read-float64 -> float:
     verify-read_ 8
-    val := byte-order_.float32 buffer_ current-position
+    val := byte-order_.float64 buffer_ current-position
     current-position_ += 8
     return val
 
